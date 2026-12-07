@@ -1,0 +1,37 @@
+﻿@model GestionDepartement.Models.Module
+@{
+    ViewBag.Title = Model.Intitule;
+}
+
+<h2>Module : @Model.Intitule</h2>
+<dl class="dl-horizontal">
+    <dt>@Html.DisplayNameFor(m => m.VolumeHoraire)</dt>
+    <dd>@Model.VolumeHoraire h</dd>
+    <dt>Enseignant responsable</dt>
+    <dd>@Html.ActionLink(Model.Enseignant.NomComplet, "Details", "Enseignants", new { id = Model.IdEnseignant }, null)</dd>
+</dl>
+
+<h4>Étudiants inscrits (@Model.Inscriptions.Count)</h4>
+<table class="table table-striped">
+    <thead><tr><th>Étudiant</th><th>Année universitaire</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var i in Model.Inscriptions.OrderByDescending(x => x.AnneeUniversitaire).ThenBy(x => x.Etudiant.Nom))
+    {
+        <tr>
+            <td>@Html.ActionLink(i.Etudiant.NomComplet, "Details", "Etudiants", new { id = i.IdEtudiant }, null)</td>
+            <td>@i.AnneeUniversitaire</td>
+            <td class="text-right">@Html.ActionLink("Supprimer l'inscription", "Delete", "Inscriptions", new { id = i.IdInscription }, new { @class = "btn btn-danger btn-xs" })</td>
+        </tr>
+    }
+    @if (!Model.Inscriptions.Any())
+    {
+        <tr><td colspan="3" class="text-muted">Aucun étudiant inscrit.</td></tr>
+    }
+    </tbody>
+</table>
+
+<p>
+    @Html.ActionLink("Inscrire un étudiant", "Create", "Inscriptions", new { idModule = Model.IdModule }, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Modifier", "Edit", new { id = Model.IdModule }, new { @class = "btn btn-default" })
+    @Html.ActionLink("Retour à la liste", "Index", null, new { @class = "btn btn-link" })
+</p>

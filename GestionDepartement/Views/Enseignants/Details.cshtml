@@ -1,0 +1,34 @@
+﻿@model GestionDepartement.Models.Enseignant
+@{
+    ViewBag.Title = Model.NomComplet;
+}
+
+<h2>Enseignant : @Model.NomComplet</h2>
+<dl class="dl-horizontal">
+    <dt>@Html.DisplayNameFor(m => m.Email)</dt>
+    <dd>@Model.Email</dd>
+</dl>
+
+<h4>Modules pris en charge (@Model.Modules.Count)</h4>
+<table class="table table-striped">
+    <thead><tr><th>Intitulé</th><th>Volume horaire</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var m in Model.Modules.OrderBy(x => x.Intitule))
+    {
+        <tr>
+            <td>@m.Intitule</td>
+            <td>@m.VolumeHoraire h</td>
+            <td class="text-right">@Html.ActionLink("Détails du module", "Details", "Modules", new { id = m.IdModule }, new { @class = "btn btn-default btn-xs" })</td>
+        </tr>
+    }
+    @if (!Model.Modules.Any())
+    {
+        <tr><td colspan="3" class="text-muted">Cet enseignant n'est responsable d'aucun module.</td></tr>
+    }
+    </tbody>
+</table>
+
+<p>
+    @Html.ActionLink("Modifier", "Edit", new { id = Model.IdEnseignant }, new { @class = "btn btn-default" })
+    @Html.ActionLink("Retour à la liste", "Index", null, new { @class = "btn btn-link" })
+</p>

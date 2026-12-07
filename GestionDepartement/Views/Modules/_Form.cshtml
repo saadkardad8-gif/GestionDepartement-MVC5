@@ -1,0 +1,26 @@
+﻿@model GestionDepartement.Models.Module
+@Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+<div class="form-group">
+    @Html.LabelFor(m => m.Intitule, new { @class = "control-label col-md-3" })
+    <div class="col-md-6">
+        @Html.TextBoxFor(m => m.Intitule, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Intitule, "", new { @class = "text-danger" })
+    </div>
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(m => m.VolumeHoraire, new { @class = "control-label col-md-3" })
+    <div class="col-md-6">
+        @Html.TextBoxFor(m => m.VolumeHoraire, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.VolumeHoraire, "", new { @class = "text-danger" })
+    </div>
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(m => m.IdEnseignant, new { @class = "control-label col-md-3" })
+    <div class="col-md-6">
+        @Html.DropDownListFor(m => m.IdEnseignant, (IEnumerable<SelectListItem>)ViewBag.ListeEnseignants, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.IdEnseignant, "", new { @class = "text-danger" })
+    </div>
+</div>

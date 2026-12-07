@@ -1,0 +1,31 @@
+﻿@model GestionDepartement.Models.Filiere
+@{
+    ViewBag.Title = "Filière " + Model.NomFiliere;
+}
+
+<h2>Filière : @Model.NomFiliere</h2>
+<h4>Étudiants de la filière (@Model.Etudiants.Count)</h4>
+
+<table class="table table-striped">
+    <thead><tr><th>Nom</th><th>Prénom</th><th>E-mail</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var e in Model.Etudiants.OrderBy(x => x.Nom).ThenBy(x => x.Prenom))
+    {
+        <tr>
+            <td>@e.Nom</td>
+            <td>@e.Prenom</td>
+            <td>@e.Email</td>
+            <td class="text-right">@Html.ActionLink("Fiche", "Details", "Etudiants", new { id = e.IdEtudiant }, new { @class = "btn btn-default btn-xs" })</td>
+        </tr>
+    }
+    @if (!Model.Etudiants.Any())
+    {
+        <tr><td colspan="4" class="text-muted">Aucun étudiant dans cette filière.</td></tr>
+    }
+    </tbody>
+</table>
+
+<p>
+    @Html.ActionLink("Modifier", "Edit", new { id = Model.IdFiliere }, new { @class = "btn btn-default" })
+    @Html.ActionLink("Retour à la liste", "Index", null, new { @class = "btn btn-link" })
+</p>

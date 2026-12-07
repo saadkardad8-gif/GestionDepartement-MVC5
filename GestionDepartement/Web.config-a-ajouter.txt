@@ -1,0 +1,16 @@
+﻿À AJOUTER dans le fichier Web.config situé à la RACINE du projet (celui de Visual Studio, pas celui du dossier Views).
+
+Placez ce bloc juste APRÈS la balise <configuration> et AVANT <appSettings> :
+
+  <connectionStrings>
+    <add name="DepartementContext"
+         connectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=GestionDepartement;Integrated Security=True"
+         providerName="System.Data.SqlClient" />
+  </connectionStrings>
+
+Le nom "DepartementContext" doit rester identique à celui utilisé dans Models/DepartementContext.cs.
+
+Si vous utilisez SQL Server Express au lieu de LocalDB, remplacez (localdb)\MSSQLLocalDB par .\SQLEXPRESS
+Si vous utilisez un SQL Server complet : remplacez par le nom de votre serveur (par exemple . ou localhost).
+
+Pas de mot de passe dans le fichier : l'authentification Windows (Integrated Security=True) suffit.

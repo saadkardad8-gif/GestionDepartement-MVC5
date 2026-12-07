@@ -1,0 +1,51 @@
+﻿@model IEnumerable<GestionDepartement.Models.Etudiant>
+@{
+    ViewBag.Title = "Étudiants";
+}
+
+<h2>Étudiants</h2>
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+<p>@Html.ActionLink("Ajouter un étudiant", "Create", null, new { @class = "btn btn-primary" })</p>
+
+@using (Html.BeginForm("Index", "Etudiants", FormMethod.Get, new { @class = "form-inline", style = "margin-bottom:15px" }))
+{
+    @Html.TextBox("q", (string)ViewBag.Q, new { @class = "form-control", placeholder = "Nom ou prénom" })
+    @Html.DropDownList("idFiliere", (IEnumerable<SelectListItem>)ViewBag.ListeFilieres, new { @class = "form-control" })
+    <input type="submit" value="Rechercher" class="btn btn-default" />
+    @Html.ActionLink("Réinitialiser", "Index", null, new { @class = "btn btn-link" })
+}
+
+
+<p class="text-muted">@Model.Count() étudiant(s) affiché(s)</p>
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>E-mail</th>
+            <th>Filière</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Nom</td>
+            <td>@item.Prenom</td>
+            <td>@item.Email</td>
+            <td>@item.Filiere.NomFiliere</td>
+            <td class="text-right">
+                @Html.ActionLink("Détails", "Details", new { id = item.IdEtudiant }, new { @class = "btn btn-default btn-xs" }) @Html.ActionLink("Modifier", "Edit", new { id = item.IdEtudiant }, new { @class = "btn btn-default btn-xs" }) @Html.ActionLink("Supprimer", "Delete", new { id = item.IdEtudiant }, new { @class = "btn btn-danger btn-xs" })
+            </td>
+        </tr>
+    }
+    @if (!Model.Any())
+    {
+        <tr><td colspan="5" class="text-muted">Aucun étudiant ne correspond à votre recherche.</td></tr>
+    }
+    </tbody>
+</table>

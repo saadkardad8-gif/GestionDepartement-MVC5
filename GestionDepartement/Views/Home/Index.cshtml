@@ -1,0 +1,38 @@
+﻿@{
+    ViewBag.Title = "Accueil";
+}
+
+<div class="jumbotron">
+    <h1>Gestion des activités pédagogiques</h1>
+    <p class="lead">Une application pour centraliser les filières, les étudiants, les enseignants, les modules et les inscriptions du département.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <h3>@ViewBag.NbFilieres filière(s)</h3>
+        <p>Les formations proposées par le département.</p>
+        <p>@Html.ActionLink("Gérer les filières", "Index", "Filieres", null, new { @class = "btn btn-default" })</p>
+    </div>
+    <div class="col-md-4">
+        <h3>@ViewBag.NbEtudiants étudiant(s)</h3>
+        <p>Recherche par nom ou prénom, filtre par filière.</p>
+        <p>@Html.ActionLink("Gérer les étudiants", "Index", "Etudiants", null, new { @class = "btn btn-default" })</p>
+    </div>
+    <div class="col-md-4">
+        <h3>@ViewBag.NbEnseignants enseignant(s)</h3>
+        <p>Les enseignants et les modules dont ils sont responsables.</p>
+        <p>@Html.ActionLink("Gérer les enseignants", "Index", "Enseignants", null, new { @class = "btn btn-default" })</p>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <h3>@ViewBag.NbModules module(s)</h3>
+        <p>Intitulé, volume horaire et enseignant responsable.</p>
+        <p>@Html.ActionLink("Gérer les modules", "Index", "Modules", null, new { @class = "btn btn-default" })</p>
+    </div>
+    <div class="col-md-4">
+        <h3>@ViewBag.NbInscriptions inscription(s)</h3>
+        <p>Inscrire un étudiant à un module pour une année universitaire.</p>
+        <p>@Html.ActionLink("Gérer les inscriptions", "Index", "Inscriptions", null, new { @class = "btn btn-default" })</p>
+    </div>
+</div>

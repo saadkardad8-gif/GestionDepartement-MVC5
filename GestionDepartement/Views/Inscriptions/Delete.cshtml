@@ -1,0 +1,26 @@
+﻿@model GestionDepartement.Models.Inscription
+@{
+    ViewBag.Title = "Supprimer une inscription";
+}
+
+<h2>Supprimer une inscription</h2>
+<h4>Voulez-vous vraiment supprimer cette inscription ?</h4>
+@Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+<dl class="dl-horizontal">
+    <dt>Étudiant</dt>
+    <dd>@Model.Etudiant.NomComplet</dd>
+    <dt>Module</dt>
+    <dd>@Model.Module.Intitule</dd>
+    <dt>@Html.DisplayNameFor(m => m.AnneeUniversitaire)</dt>
+    <dd>@Html.DisplayFor(m => m.AnneeUniversitaire)</dd>
+</dl>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-actions">
+        <input type="submit" value="Supprimer définitivement" class="btn btn-danger" />
+        @Html.ActionLink("Annuler", "Index", null, new { @class = "btn btn-default" })
+    </div>
+}
